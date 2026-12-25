@@ -1,0 +1,17 @@
+project_name: "spade"
+default_status: "Idea"
+statuses: ["Idea", "Next", "Review", "Done"]
+labels: ["bug", "build", "clj-kondo", "docs", "feature", "fork-only", "release", "tests", "upstream-candidate"]
+date_format: yyyy-mm-dd
+max_column_width: 80
+default_port: 6420
+bypass_git_hooks: false
+active_branch_days: 30
+auto_open_browser: false
+remote_operations: false
+auto_commit: false
+filesystem_only: true
+check_active_branches: false
+task_prefix: "sp"
+zero_padded_ids: 4
+definition_of_done: ["PR to stable/2.0.x merged with a merge commit", "CHANGELOG.md entry added, when the change reaches users", "Branch deleted locally and on GitHub"]
