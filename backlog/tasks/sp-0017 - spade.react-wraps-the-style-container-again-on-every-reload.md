@@ -4,6 +4,7 @@ title: "spade.react wraps the style container again on every reload"
 status: Idea
 labels: ["bug", "upstream-candidate"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

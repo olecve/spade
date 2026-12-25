@@ -12,7 +12,12 @@ references: ["https://github.com/olecve/spade/pull/4"]
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 
-### Done
+### Problem
+
+The fork changes upstream 2.0.0, and nothing listed those changes, so a user could not see what differs or what
+was sent upstream.
+
+### Fix
 
 `CHANGELOG.md` lists every change from upstream 2.0.0: what changed, the PR link, and whether it was sent upstream.
 

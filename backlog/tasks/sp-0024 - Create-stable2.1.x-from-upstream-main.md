@@ -4,6 +4,7 @@ title: "Create stable/2.1.x from upstream main"
 status: Idea
 labels: ["release", "fork-only"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

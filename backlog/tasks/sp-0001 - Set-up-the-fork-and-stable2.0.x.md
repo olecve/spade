@@ -12,7 +12,12 @@ references: []
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 
-### Done
+### Problem
+
+Upstream's last release is 2.0.0, and fixes are needed on top of it without waiting for upstream. There was no
+place to make them and no branch to release from.
+
+### Fix
 
 - Forked dhleong/spade to olecve/spade. `main` mirrors upstream `main`.
 - Created `stable/2.0.x` from the upstream `2.0.0` tag and made it the default branch.

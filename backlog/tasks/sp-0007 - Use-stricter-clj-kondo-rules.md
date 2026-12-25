@@ -12,7 +12,12 @@ references: ["https://github.com/olecve/spade/pull/8"]
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 
-### Done
+### Problem
+
+`.clj-kondo/config.edn` was mostly boilerplate: `lint-as` entries for libraries spade does not use, and no extra
+linters. Upstream docstrings used a 3-space indent and multi-line summaries, and four of them were wrong.
+
+### Fix
 
 - Stricter linters, the docstring linters at `:error`, run by `lein clj-kondo`.
 - Unused `lint-as` entries removed. clj-kondo updated to `2026.10.26`.

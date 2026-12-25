@@ -4,6 +4,7 @@ title: "Make Clojure and ClojureScript provided dependencies"
 status: Idea
 labels: ["build", "upstream-candidate"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

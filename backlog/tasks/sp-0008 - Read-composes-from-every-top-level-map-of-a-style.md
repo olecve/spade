@@ -18,7 +18,7 @@ Spade read `:composes` only from the first form, and only when that form was a m
 started with a shared map, for example `(defclass x [] shared {:composes [(base)] ...})`, silently dropped the
 composition.
 
-### Done
+### Fix
 
 `:composes` works in any top-level map, also in a map from a var or a function call.
 

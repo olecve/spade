@@ -17,7 +17,7 @@ references: ["https://github.com/olecve/spade/pull/11"]
 Under `:advanced`, class names are short minified names, which can collide with CSS from another bundle or stylesheet
 on the same page.
 
-### Done
+### Fix
 
 `(spade.core/configure! {:class-prefix "ui_"})` starts every generated class and animation name with the prefix. A
 style now gets its name the first time it is used, so the prefix can be set at app start. The prefix is validated.

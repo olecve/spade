@@ -4,6 +4,7 @@ title: "Stable class names on reload"
 status: Idea
 labels: ["feature", "upstream-candidate"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

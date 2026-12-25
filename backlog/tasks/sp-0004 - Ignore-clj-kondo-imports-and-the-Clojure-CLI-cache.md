@@ -12,7 +12,11 @@ references: ["https://github.com/olecve/spade/pull/5"]
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 
-### Done
+### Problem
+
+`.clj-kondo/imports/` and `.cpcache/` are made by the tools on every run, and showed up as untracked files.
+
+### Fix
 
 `.gitignore` covers `.clj-kondo/imports/` and `.cpcache/`.
 

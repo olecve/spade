@@ -4,6 +4,7 @@ title: "Support at-container and at-starting-style"
 status: Next
 labels: ["feature", "clj-kondo", "upstream-candidate"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

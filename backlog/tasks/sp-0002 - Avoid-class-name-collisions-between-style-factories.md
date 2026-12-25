@@ -18,7 +18,7 @@ Under `:advanced` optimizations, names local to a closure are minified per scope
 class `a`, and one style overwrote the other. On the JVM, styles with the same name in different namespaces collided
 the same way.
 
-### Done
+### Fix
 
 The second factory with a taken name gets a generated suffix, for example `a-SPD1234`. ClojureScript and JVM tests.
 Not sent upstream yet.

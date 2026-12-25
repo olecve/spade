@@ -4,6 +4,7 @@ title: "Maybe: configure the collision suffix"
 status: Idea
 labels: ["feature"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

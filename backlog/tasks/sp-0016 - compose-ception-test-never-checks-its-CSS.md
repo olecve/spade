@@ -4,6 +4,7 @@ title: "compose-ception test never checks its CSS"
 status: Next
 labels: ["bug", "tests"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

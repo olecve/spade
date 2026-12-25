@@ -4,6 +4,7 @@ title: "Docstrings in defkeyframes and defglobal"
 status: Idea
 labels: ["feature", "clj-kondo", "upstream-candidate"]
 created_date: "2026-12-25"
+updated_date: "2026-12-25"
 references: []
 ---
 

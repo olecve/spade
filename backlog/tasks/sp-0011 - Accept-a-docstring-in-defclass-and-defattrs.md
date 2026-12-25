@@ -17,7 +17,7 @@ references: ["https://github.com/olecve/spade/pull/12"]
 The macros took `[name params & style]` and required `params` to be a vector, so a docstring failed at macro expansion,
 while clj-kondo accepted it.
 
-### Done
+### Fix
 
 `defclass` and `defattrs` take an optional docstring before the params. It goes on the var as `:doc`, and clj-kondo
 lints it as a docstring. `defkeyframes` and `defglobal` follow in SP-0014.

@@ -12,7 +12,12 @@ references: ["https://github.com/olecve/spade/pull/7"]
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 
-### Done
+### Problem
+
+The code had no formatter, so a change could also move unrelated whitespace, and a review had to check the layout
+by hand.
+
+### Fix
 
 - cljfmt with `dev.weavejester/lein-cljfmt`, checked in CI.
 - `ns` clauses on their own line.
