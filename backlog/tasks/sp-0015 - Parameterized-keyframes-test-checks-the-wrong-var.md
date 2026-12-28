@@ -1,12 +1,12 @@
 ---
 id: SP-0015
 title: "Parameterized keyframes test checks the wrong var"
-status: Review
+status: Done
 labels: ["bug", "tests"]
 milestone: m-0
 created_date: "2026-12-25"
 updated_date: "2026-12-28"
-references: []
+references: ["https://github.com/olecve/spade/pull/13"]
 ---
 
 ## Description
