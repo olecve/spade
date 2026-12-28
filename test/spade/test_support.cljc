@@ -10,7 +10,11 @@
   JVM. This turns runs of whitespace into one space, removes the space around
   `{ } ; , >`, after `:` and `(`, before `)`, and between an at-rule name and
   `(`, and drops the `;` before a `}`. It keeps the space before `:` and before
-  other `(`, so `.a :hover` and `.a:hover` stay different."
+  other `(`, so `.a :hover` and `.a:hover` stay different.
+
+  It does not handle every difference. Compact output writes `calc(1px + 2px)`
+  as `calc(1px+2px)`, and `squash` leaves the pretty form as it is. It also
+  changes text inside quoted strings, so `\"a , b\"` and `\"a,b\"` squash equal."
   [css]
   (-> css
       (str/replace #"\s+" " ")
