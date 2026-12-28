@@ -21,7 +21,7 @@ only in a browser.
 
 ### Fix
 
-One test per rule of the spec, each with the exact pretty and compact CSS. Start from the Garden 1.3.10 output recorded
+One test per rule of the spec, each with the exact pretty and compact CSS. Build on the Garden tests ported in SP-0059, and start from the Garden 1.3.10 output recorded
 in the spec, and mark every intended difference, such as omitted `nil` values.
 
 <!-- SECTION:DESCRIPTION:END -->

@@ -19,8 +19,10 @@ object, and an alternate container misses styles that another container mounted 
 
 ### Task order
 
-1. SP-0015 and SP-0016: the two test fixes, so the tests check what they say.
-2. SP-0027 param collisions, the only bug that changes CSS for existing styles.
-3. SP-0013 at-rules and the `at-supports` wrap, with SP-0028 and SP-0029 for the JVM and clj-kondo.
-4. SP-0030 CSS variables as plain strings.
-5. SP-0031, SP-0032 and SP-0017 for the containers, then SP-0033 tests and SP-0018 clean-up.
+1. SP-0015 and SP-0016: the two test fixes, so the tests check what they say (done).
+2. SP-0058 tests by area on both platforms, then SP-0059 Garden's compiler tests, so later fixes land in the right
+   file and the rendering is pinned.
+3. SP-0027 param collisions, the only bug that changes CSS for existing styles.
+4. SP-0013 at-rules and the `at-supports` wrap, with SP-0028 and SP-0029 for the JVM and clj-kondo.
+5. SP-0030 CSS variables as plain strings.
+6. SP-0031, SP-0032 and SP-0017 for the containers, then SP-0033 tests and SP-0018 clean-up.

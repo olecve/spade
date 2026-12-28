@@ -4,7 +4,7 @@ title: "CSS emitter core: rules, selectors and declarations"
 status: Idea
 labels: ["feature"]
 milestone: m-3
-dependencies: ["SP-0038", "SP-0039"]
+dependencies: ["SP-0038", "SP-0039", "SP-0059"]
 created_date: "2026-12-28"
 updated_date: "2026-12-28"
 references: []
