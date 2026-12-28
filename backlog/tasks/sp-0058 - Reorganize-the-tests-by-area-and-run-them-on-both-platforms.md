@@ -1,13 +1,13 @@
 ---
 id: SP-0058
 title: "Reorganize the tests by area and run them on both platforms"
-status: Next
+status: Done
 labels: ["tests"]
 milestone: m-0
 dependencies: []
 created_date: "2026-12-28"
 updated_date: "2026-12-28"
-references: []
+references: ["https://github.com/olecve/spade/pull/16"]
 ---
 
 ## Description
