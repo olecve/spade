@@ -2,7 +2,6 @@
   (:require
    #?(:clj [clojure.test :refer [deftest is testing]]
       :cljs [cljs.test :refer-macros [deftest is testing]])
-   [clojure.string :as str]
    [spade.collision.a :as a]
    [spade.collision.b :as b]
    [spade.container.atom :as atom-container]
@@ -10,22 +9,22 @@
    [spade.test-support :refer [css= named-factory style-name]]
    [spade.util :refer [factory->name]]))
 
-(defn- unique
-  "Returns `base` with a number that is new on every call.
+(defn- unique-suffix
+  "Returns a number, as a string, that is new on every call.
 
   `factory->name` remembers every name it gives, and adds a suffix to a name it
-  has seen. A new base name keeps these tests passing when they run again in the
-  same process, such as from a REPL."
-  [base]
-  (str (gensym base)))
+  has seen. A new suffix in each name keeps these tests passing when they run
+  again in the same process, such as from a REPL."
+  []
+  (str (gensym "")))
 
 (deftest factory->name-test
   (testing "Never prefix with illegal characters"
     ; simulate a fn under advanced compilation having
     ; a name that starts with _
-    (let [fn-name (unique "_advanced_compile_")]
-      (is (= (str "_" (str/replace (subs fn-name 1) "_" "-"))
-             (factory->name (named-factory fn-name))))))
+    (let [n (unique-suffix)]
+      (is (= (str "_advanced-compile-" n)
+             (factory->name (named-factory (str "_advanced_compile_" n)))))))
 
   (testing "Never prefix with illegal characters"
     ; simulate a fn under simple compilation not
@@ -35,10 +34,10 @@
   (testing "Keep the name of the first factory when names are the same"
     ; simulate two fns that end up with the same minified
     ; name, as can happen in a very large advanced build
-    (let [fn-name (unique "sameName")
-          first-name (factory->name (named-factory fn-name))
-          second-name (factory->name (named-factory fn-name))]
-      (is (= fn-name first-name))
+    (let [n (unique-suffix)
+          first-name (factory->name (named-factory (str "sameName" n)))
+          second-name (factory->name (named-factory (str "sameName" n)))]
+      (is (= (str "sameName" n) first-name))
       (is (not= first-name second-name)))))
 
 (defn- with-class-prefix
@@ -52,10 +51,10 @@
 
 (deftest class-prefix-test
   (testing "Start every name with the class prefix"
-    (let [fn-name (unique "prefixed_style_")]
+    (let [n (unique-suffix)]
       (with-class-prefix "ui_"
-        #(is (= (str "ui_" (str/replace fn-name "_" "-"))
-                (factory->name (named-factory fn-name)))))))
+        #(is (= (str "ui_prefixed-style-" n)
+                (factory->name (named-factory (str "prefixed_style_" n))))))))
 
   (testing "Start a generated name with the class prefix too"
     (with-class-prefix "ui_"
