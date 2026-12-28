@@ -1,13 +1,13 @@
 ---
 id: SP-0059
 title: "Port Garden's compiler tests as characterization tests"
-status: Next
+status: Done
 labels: ["tests"]
 milestone: m-0
 dependencies: ["SP-0058"]
 created_date: "2026-12-28"
 updated_date: "2026-12-28"
-references: []
+references: ["https://github.com/olecve/spade/pull/17"]
 ---
 
 ## Description
