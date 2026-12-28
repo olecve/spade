@@ -12,6 +12,7 @@
          composed-factory$
          composed-list-factory$
          composed-attrs-factory$
+         compose-ception-factory$
          composes-after-shared-map-factory$
          composes-in-two-maps-factory$
          composes-from-var-factory$
@@ -237,13 +238,15 @@
             "spade-core-test-compose-ception"]
            (str/split (compose-ception) #" ")))
 
-    (let [generated (:css (composed-attrs-factory$ "" ["blue"]))]
+    (let [generated (:css (compose-ception-factory$ "" []))]
+      (is (false? (str/includes? generated
+                                 "composes:")))
       (is (false? (str/includes? generated
                                  "color:")))
       (is (false? (str/includes? generated
-                                 "composes:")))
+                                 "blue")))
       (is (true? (str/includes? generated
-                                "background:"))))))
+                                "background: #333"))))))
 
 (def ^:private min-size
   {:min-height "24px"})
