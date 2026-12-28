@@ -9,13 +9,20 @@
   so it checks the same function that styles use. On 2.0.x that function
   calls Garden. In 3.0 it calls spade's own emitter, and a test whose
   expected output changes names the row in the \"Changes from Garden\" table
-  of `docs/css-emitter-spec.md`.
+  of `docs/css-emitter-spec.md`. Garden's compact output also removes the
+  spaces around `,` and before `(`, which the emitter keeps (the \"Compact
+  output\" row), so many expected strings here change in 3.0.
 
-  Not ported: colors, `:vendors`, `:auto-prefix` and `:media-expressions`,
-  which the spec lists as non-goals or which spade never passes to Garden."
+  Not ported:
+  - `:vendors`, `:auto-prefix` and `:media-expressions`, which the spec lists
+    as non-goals or which spade never passes to Garden.
+  - The two checks that a map with more than 8 keys loses its order, which
+    depend on hash-map order.
+  - Garden's `stylesheet_test`, which tests only `garden.stylesheet/rule`."
   (:require
    #?(:clj [clojure.test :refer [deftest is testing]]
       :cljs [cljs.test :refer-macros [deftest is testing]])
+   [garden.color :as color]
    [garden.stylesheet :refer [at-import at-keyframes at-media at-supports]]
    [garden.types :refer [->CSSFunction ->CSSUnit]]
    [spade.runtime :as runtime]))
@@ -128,6 +135,11 @@
   (testing "@keyframes"
     (is (= "@keyframes id{from{x:0}to{x:1}}"
            (compile-compact (at-keyframes :id [:from {:x 0}] [:to {:x 1}]))))
+    ;; Garden writes keyframes used as a value as their name. The spec does
+    ;; not cover this case yet.
+    (is (= "a{d:id}"
+           (compile-compact [:a {:d (at-keyframes :id [:from {:x 0}] [:to {:x 1}])}])))
+    ;; there was a bug which incorrectly changed "0%" to "0", see https://github.com/noprompt/garden/issues/120
     (is (= "@keyframes id{0%{x:0}100%{x:1}}"
            (compile-compact (at-keyframes :id [:0% {:x 0}] [:100% {:x 1}]))))
     (is (= "@keyframes id{0%{x:0}100%{x:1}}"
@@ -151,6 +163,9 @@
            (compile-compact [:a {:b (->CSSFunction :x [(->CSSFunction :y 1)
                                                        (->CSSFunction :z 2)])}]))))
 
-  (testing "keyframes"
-    (is (= "a{d:id}"
-           (compile-compact [:a {:d (at-keyframes :id [:from {:x 0}] [:to {:x 1}])}])))))
+  (testing "colors"
+    ;; there was a bug which incorrectly changed "0%" to "0", see https://github.com/noprompt/garden/issues/120
+    ;; JavaScript has no 0.0, so ClojureScript writes the alpha as 0.
+    (is (= #?(:clj "a{color:hsla(0,0%,0%,0.0)}"
+              :cljs "a{color:hsla(0,0%,0%,0)}")
+           (compile-compact [:a {:color (color/hsla 0 0 0 0.0)}])))))
