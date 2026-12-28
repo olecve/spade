@@ -149,7 +149,7 @@
            (key-frames))))
 
   (testing "Return dynamic keyframes name from parameterized defkeyframes"
-    (is (fn? key-frames))
+    (is (fn? parameterized-key-frames))
     (is (= (str "spade-core-test-parameterized-key-frames_" (hash [0]))
            (parameterized-key-frames 0))))
 
