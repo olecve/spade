@@ -1,13 +1,13 @@
 ---
 id: SP-0038
 title: "Write the CSS emitter spec"
-status: Review
+status: Done
 labels: ["docs"]
 milestone: m-3
 dependencies: []
 created_date: "2026-12-28"
 updated_date: "2026-12-28"
-references: []
+references: ["https://github.com/olecve/spade/pull/15"]
 ---
 
 ## Description
