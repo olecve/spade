@@ -7,6 +7,7 @@
    [spade.container-test]
    [spade.css-vars-test]
    [spade.docstring-test]
+   [spade.garden.compiler-test]
    [spade.global-test]
    [spade.keyframes-test]
    [spade.naming-test]))
