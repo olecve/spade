@@ -7,12 +7,17 @@
   "Returns `css` in a form that does not depend on how Garden formats it.
 
   Garden writes pretty CSS in a ClojureScript debug build and compact CSS on the
-  JVM. This removes the whitespace around `{ } ; : , ( ) >`, turns other runs of
-  whitespace into one space, and drops the `;` before a `}`."
+  JVM. This turns runs of whitespace into one space, removes the space around
+  `{ } ; , >`, after `:` and `(`, before `)`, and between an at-rule name and
+  `(`, and drops the `;` before a `}`. It keeps the space before `:` and before
+  other `(`, so `.a :hover` and `.a:hover` stay different."
   [css]
   (-> css
       (str/replace #"\s+" " ")
-      (str/replace #"\s*([{};:,()>])\s*" "$1")
+      (str/replace #"\s*([{};,>])\s*" "$1")
+      (str/replace #"([:(])\s" "$1")
+      (str/replace #"\s\)" ")")
+      (str/replace #"(@[\w-]+)\s\(" "$1(")
       (str/replace ";}" "}")
       str/trim))
 
@@ -20,6 +25,15 @@
   "Returns true when `css` contains `expected`, both compared after [[squash]]."
   [css expected]
   (str/includes? (squash css) (squash expected)))
+
+(defn css=
+  "Returns true when `actual` is the CSS `expected`, written in compact form.
+
+  On the JVM Garden writes compact CSS, so this compares the strings as they
+  are. In ClojureScript it compares them after [[squash]]."
+  [expected actual]
+  #?(:clj (= expected actual)
+     :cljs (= (squash expected) (squash actual))))
 
 (defn style-name
   "Returns the class name Spade gives a style named `style` in the namespace `ns-name`.

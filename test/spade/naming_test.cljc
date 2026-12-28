@@ -2,19 +2,30 @@
   (:require
    #?(:clj [clojure.test :refer [deftest is testing]]
       :cljs [cljs.test :refer-macros [deftest is testing]])
+   [clojure.string :as str]
    [spade.collision.a :as a]
    [spade.collision.b :as b]
    [spade.container.atom :as atom-container]
    [spade.core :as spade :refer [defclass with-styles-container]]
-   [spade.test-support :refer [named-factory squash style-name]]
+   [spade.test-support :refer [css= named-factory style-name]]
    [spade.util :refer [factory->name]]))
+
+(defn- unique
+  "Returns `base` with a number that is new on every call.
+
+  `factory->name` remembers every name it gives, and adds a suffix to a name it
+  has seen. A new base name keeps these tests passing when they run again in the
+  same process, such as from a REPL."
+  [base]
+  (str (gensym base)))
 
 (deftest factory->name-test
   (testing "Never prefix with illegal characters"
     ; simulate a fn under advanced compilation having
     ; a name that starts with _
-    (is (= "_advanced-compile"
-           (factory->name (named-factory "_advanced_compile")))))
+    (let [fn-name (unique "_advanced_compile_")]
+      (is (= (str "_" (str/replace (subs fn-name 1) "_" "-"))
+             (factory->name (named-factory fn-name))))))
 
   (testing "Never prefix with illegal characters"
     ; simulate a fn under simple compilation not
@@ -24,9 +35,10 @@
   (testing "Keep the name of the first factory when names are the same"
     ; simulate two fns that end up with the same minified
     ; name, as can happen in a very large advanced build
-    (let [first-name (factory->name (named-factory "sameName"))
-          second-name (factory->name (named-factory "sameName"))]
-      (is (= "sameName" first-name))
+    (let [fn-name (unique "sameName")
+          first-name (factory->name (named-factory fn-name))
+          second-name (factory->name (named-factory fn-name))]
+      (is (= fn-name first-name))
       (is (not= first-name second-name)))))
 
 (defn- with-class-prefix
@@ -40,9 +52,10 @@
 
 (deftest class-prefix-test
   (testing "Start every name with the class prefix"
-    (with-class-prefix "ui_"
-      #(is (= "ui_prefixed-style"
-              (factory->name (named-factory "prefixed_style"))))))
+    (let [fn-name (unique "prefixed_style_")]
+      (with-class-prefix "ui_"
+        #(is (= (str "ui_" (str/replace fn-name "_" "-"))
+                (factory->name (named-factory fn-name)))))))
 
   (testing "Start a generated name with the class prefix too"
     (with-class-prefix "ui_"
@@ -77,7 +90,7 @@
           [a-name b-name] (with-styles-container container
                             [(a/same-name) (b/same-name)])]
       (is (not= a-name b-name))
-      (is (= (squash (str "." a-name "{color:red}"))
-             (squash (get @styles a-name))))
-      (is (= (squash (str "." b-name "{color:navy}"))
-             (squash (get @styles b-name)))))))
+      (is (css= (str "." a-name "{color:red}")
+                (get @styles a-name)))
+      (is (css= (str "." b-name "{color:navy}")
+                (get @styles b-name))))))

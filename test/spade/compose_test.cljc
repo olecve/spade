@@ -5,7 +5,7 @@
    [clojure.string :as str]
    [spade.container.atom :as atom-container]
    [spade.core :refer [defattrs defclass with-styles-container]]
-   [spade.test-support :refer [css-includes? squash style-name]]))
+   [spade.test-support :refer [css-includes? css= style-name]]))
 
 ; for the linter's sake:
 (declare composed-factory$
@@ -178,9 +178,9 @@
   (testing "Compose from a map that a function call returns"
     (let [styles (atom nil)
           container (atom-container/create-container styles)
-          style-name (with-styles-container container
+          class-name (with-styles-container container
                        (composes-from-call))]
       (is (= (str (n "red-class") " " (n "composes-from-call"))
-             style-name))
-      (is (= (squash (str "." (n "composes-from-call") "{background:blue}"))
-             (squash (get @styles (n "composes-from-call"))))))))
+             class-name))
+      (is (css= (str "." (n "composes-from-call") "{background:blue}")
+                (get @styles (n "composes-from-call")))))))

@@ -22,9 +22,10 @@
 (deftest defglobal-test
   (testing "Declare const var with style from global"
     (is (string? global-1))
-    (is (= (squash (str ":root {\n  --background: blue;\n}\n\n"
-                        "body {\n  background: var(--background);\n}"))
-           (squash global-1))))
+    (let [pretty (str ":root {\n  --background: blue;\n}\n\n"
+                      "body {\n  background: var(--background);\n}")]
+      #?(:cljs (is (= pretty global-1))
+         :clj (is (= (squash pretty) (squash global-1))))))
 
   (testing "Support at-media automatically"
     (is (str/starts-with?

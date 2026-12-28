@@ -4,7 +4,7 @@
       :cljs [cljs.test :refer-macros [deftest is testing]])
    [spade.container.atom :as atom-container]
    [spade.core :refer [defattrs defclass with-styles-container]]
-   [spade.test-support :refer [squash style-name]]))
+   [spade.test-support :refer [css= style-name]]))
 
 (def ^:private n (partial style-name "spade.docstring-test"))
 
@@ -47,7 +47,7 @@
   (testing "Build the class of a defclass with a docstring"
     (let [styles (atom nil)
           container (atom-container/create-container styles)
-          style-name (with-styles-container container
+          class-name (with-styles-container container
                        (documented-green))]
-      (is (= (squash (str "." (n "documented-green") "{color:green}"))
-             (squash (get @styles style-name)))))))
+      (is (css= (str "." (n "documented-green") "{color:green}")
+                (get @styles class-name))))))
