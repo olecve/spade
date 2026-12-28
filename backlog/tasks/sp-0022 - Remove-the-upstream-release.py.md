@@ -3,8 +3,9 @@ id: SP-0022
 title: "Remove the upstream release.py"
 status: Idea
 labels: ["build", "fork-only"]
+milestone: m-2
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 

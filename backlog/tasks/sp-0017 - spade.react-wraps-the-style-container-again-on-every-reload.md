@@ -3,8 +3,9 @@ id: SP-0017
 title: "spade.react wraps the style container again on every reload"
 status: Idea
 labels: ["bug", "upstream-candidate"]
+milestone: m-0
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 

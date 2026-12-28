@@ -3,8 +3,9 @@ id: SP-0012
 title: "Publish the first release, 2.0.0-1"
 status: Next
 labels: ["release", "fork-only"]
+milestone: m-2
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 

@@ -3,8 +3,9 @@ id: SP-0018
 title: "Remove the declare-style :no-args method that never runs"
 status: Idea
 labels: ["bug", "upstream-candidate"]
+milestone: m-0
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 

@@ -1,10 +1,10 @@
 ---
 id: SP-0026
 title: "Investigate render-time cost of styles in dev and test builds"
-status: Idea
+status: Done
 labels: ["feature", "upstream-candidate"]
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 
@@ -48,5 +48,20 @@ may now only matter when a style reads a value that changes without its own name
 ### Notes
 
 Document the test-build setting in the README in any case, so users find it before they profile.
+
+### Result
+
+Investigated with benchmarks on the JVM and in ClojureScript (Node, `:none` and `:advanced`). The findings became
+tasks in m-1:
+
+- SP-0034: each call allocates a `Var` and an 8-entry metadata map, which also costs about 51 bytes gzip per style in
+  an `:advanced` bundle.
+- SP-0035: always-compile costs 12-790 µs per call against 0.15-0.82 µs when the CSS is reused. Compiling again only
+  when the factory changed brings every case to about 0.08 µs and keeps hot reload.
+- SP-0036: Garden's compact output is 5-8x slower than pretty output.
+- SP-0037: until then, the README should document the compile flags for test builds.
+
+`memoize` around the name functions stays: without it a param call costs 0.73 µs instead of 0.48 µs, and it grows at
+the same rate as the mounted styles.
 
 <!-- SECTION:DESCRIPTION:END -->

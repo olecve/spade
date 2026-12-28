@@ -3,8 +3,9 @@ id: SP-0013
 title: "Support at-container and at-starting-style"
 status: Next
 labels: ["feature", "clj-kondo", "upstream-candidate"]
+milestone: m-0
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 
@@ -23,6 +24,9 @@ applies to the class itself. Container queries (`@container`) and `@starting-sty
   `at-media`.
 - Add both to `auto-imported-at-rules` in the exported clj-kondo hook
   (`resources/clj-kondo.exports/net.dhleong/spade/hooks/styles.clj`).
-- Tests for both at-rules, in a class and in a global style.
+- Wrap `at-supports` like `at-media` too. Today `(defclass sup [] (at-supports {:display "grid"} {:display "grid"}))`
+  compiles to `@supports(display:grid){display:grid}`, with no selector, so the rule does nothing. The existing test
+  passes only because it writes `[:& ...]` by hand.
+- Tests for each at-rule, in a class and in a global style.
 
 <!-- SECTION:DESCRIPTION:END -->

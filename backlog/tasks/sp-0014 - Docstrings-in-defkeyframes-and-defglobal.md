@@ -3,8 +3,9 @@ id: SP-0014
 title: "Docstrings in defkeyframes and defglobal"
 status: Idea
 labels: ["feature", "clj-kondo", "upstream-candidate"]
+milestone: m-4
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 

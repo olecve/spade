@@ -1,10 +1,11 @@
 ---
 id: SP-0016
 title: "compose-ception test never checks its CSS"
-status: Next
+status: Review
 labels: ["bug", "tests"]
+milestone: m-0
 created_date: "2026-12-25"
-updated_date: "2026-12-25"
+updated_date: "2026-12-28"
 references: []
 ---
 
